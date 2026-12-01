@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM php:8.5-fpm-alpine AS base
+FROM php:8.6-fpm-alpine AS base
 
 RUN apk add --no-cache \
     curl \
@@ -80,7 +80,7 @@ EXPOSE 9000
 CMD ["php-fpm"]
 
 # Runtime state lives in a single backed-up volume. Keep the source tree immutable.
-FROM php:8.5-fpm-alpine AS production
+FROM php:8.6-fpm-alpine AS production
 RUN apk add --no-cache fcgi libzip icu-libs oniguruma libpq sqlite-libs
 COPY --from=app /usr/local/lib/php/extensions /usr/local/lib/php/extensions
 COPY --from=app /usr/local/etc/php/conf.d /usr/local/etc/php/conf.d
